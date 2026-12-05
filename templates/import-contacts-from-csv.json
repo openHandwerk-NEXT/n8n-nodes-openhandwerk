@@ -1,0 +1,120 @@
+{
+  "name": "Import contacts into openHandwerk NEXT from a CSV upload form",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## How it works\nThe workflow publishes a small upload form. Somebody drops a CSV of contacts on it, and every row is created in openHandwerk NEXT as a contact. No spreadsheet goes to whoever happens to have API access, and no row is typed twice.\n\nThe Form Trigger hands the file on as binary data, the extract step turns it into one item per row, and the openHandwerk NEXT node creates one contact per item. Column names in the CSV header are what the field expressions read, so the mapping is visible in the node rather than buried in code.\n\n## Setup steps\n1. Install the community node **n8n-nodes-openhandwerk** (Settings → Community nodes).\n2. In openHandwerk NEXT go to **Settings → API Platform** and create an API key with write access to contacts. Add it as a **openHandwerk NEXT API** credential on *Create Contact*.\n3. Give your CSV the header **firstName, lastName, email, phone**, or change the expressions on *Create Contact* to match the header you have.\n4. Activate the workflow and open the form URL the trigger shows.\n\n## Limits\n- One contact per row, with no duplicate check: importing the same file twice creates the contacts twice.\n- Nothing validates the rows. A row that openHandwerk NEXT rejects stops the run unless you switch on *Continue on error* on *Create Contact*.",
+        "height": 620,
+        "width": 860,
+        "color": 1
+      },
+      "id": "sticky-overview",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1020,
+        -150
+      ]
+    },
+    {
+      "parameters": {
+        "path": "b3f1a0c4-7d52-4a18-9e6b-2c5d8f41a907",
+        "formTitle": "Import contacts into openHandwerk NEXT",
+        "formDescription": "Upload a CSV with the columns firstName, lastName, email, phone.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "CSV file",
+              "fieldType": "file",
+              "acceptFileTypes": ".csv",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-1",
+      "name": "Upload CSV",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "b3f1a0c4-7d52-4a18-9e6b-2c5d8f41a907"
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "CSV_file",
+        "options": {}
+      },
+      "id": "node-2",
+      "name": "Read CSV",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "contact",
+        "operation": "create",
+        "options": {
+          "firstName": "={{ $json.firstName }}",
+          "lastName": "={{ $json.lastName }}",
+          "email": "={{ $json.email }}",
+          "phone": "={{ $json.phone }}",
+          "type": "CUSTOMER"
+        }
+      },
+      "id": "node-3",
+      "name": "Create Contact",
+      "type": "n8n-nodes-openhandwerk.openHandwerkNext",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "openHandwerkNextApi": {
+          "id": "",
+          "name": "openHandwerk NEXT account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Upload CSV": {
+      "main": [
+        [
+          {
+            "node": "Read CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read CSV": {
+      "main": [
+        [
+          {
+            "node": "Create Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

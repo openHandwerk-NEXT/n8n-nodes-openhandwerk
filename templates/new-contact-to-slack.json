@@ -1,0 +1,81 @@
+{
+  "name": "Post new openHandwerk NEXT contacts to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## How it works\nEvery contact created in openHandwerk NEXT is posted to a Slack channel the moment it is saved, with the name, the email address and the contact id. Sales sees a new lead without anyone announcing it, and the id makes the record easy to find again.\n\nThe openHandwerk NEXT Trigger subscribes to **contact.create** and registers its own webhook in openHandwerk NEXT when the workflow is activated. The event body carries the contact's own fields, so no extra API call is needed to write the message.\n\n## Setup steps\n1. Install the community node **n8n-nodes-openhandwerk** (Settings → Community nodes).\n2. In openHandwerk NEXT go to **Settings → API Platform**, create an API key, and add it as a **openHandwerk NEXT API** credential on the trigger.\n3. Connect your Slack credential and pick the channel on the Slack node. The template points at **#sales**.\n4. Activate the workflow, then create a test contact in openHandwerk NEXT.\n\n## Customisation\n- Swap the event for **contact.update**, or add it alongside, to also hear about changes.\n- Use **company.create** instead to watch companies rather than people.",
+        "height": 551,
+        "width": 860,
+        "color": 1
+      },
+      "id": "sticky-overview",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1020,
+        -150
+      ]
+    },
+    {
+      "parameters": {
+        "events": [
+          "contact.create"
+        ]
+      },
+      "id": "node-1",
+      "name": "openHandwerk NEXT Trigger",
+      "type": "n8n-nodes-openhandwerk.openHandwerkNextTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "openHandwerkNextApi": {
+          "id": "",
+          "name": "openHandwerk NEXT account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#sales"
+        },
+        "text": "=:bust_in_silhouette: *New contact in openHandwerk NEXT*\n{{ $json.data.firstName }} {{ $json.data.lastName }}{{ $json.data.email ? \" · \" + $json.data.email : \"\" }}\nID {{ $json.entityId }}",
+        "otherOptions": {}
+      },
+      "id": "node-2",
+      "name": "Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        220,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "openHandwerk NEXT Trigger": {
+      "main": [
+        [
+          {
+            "node": "Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

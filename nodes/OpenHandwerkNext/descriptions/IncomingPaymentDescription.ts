@@ -1,0 +1,327 @@
+import { INodeProperties } from 'n8n-workflow';
+
+export const incomingPaymentOperations: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['incomingPayment'] } },
+		options: [
+			{
+				name: 'Create For Invoice',
+				value: 'createForInvoice',
+				action: 'Create payment for invoice',
+				description: 'Create a new incoming payment for an invoice',
+			},
+			{
+				name: 'Delete',
+				value: 'delete',
+				action: 'Delete a payment',
+				description: 'Delete an incoming payment by ID',
+			},
+			{
+				name: 'Get By Invoice',
+				value: 'getByInvoice',
+				action: 'Get payments by invoice',
+				description: 'Get all payments for an invoice',
+			},
+			{
+				name: 'Get Total',
+				value: 'total',
+				action: 'Get payment total',
+				description: 'Get total paid amount for an invoice',
+			},
+		],
+		default: 'getByInvoice',
+	},
+];
+
+export const incomingPaymentFields: INodeProperties[] = [
+	// ── getByInvoice ──
+	{
+		displayName: 'Invoice ID',
+		name: 'invoiceId',
+		type: 'number',
+		required: true,
+		default: 0,
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['getByInvoice'] },
+		},
+		description: 'The ID of the invoice to retrieve payments for',
+	},
+	// ── total ──
+	{
+		displayName: 'Invoice ID',
+		name: 'invoiceId',
+		type: 'number',
+		required: true,
+		default: 0,
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['total'] },
+		},
+		description: 'The ID of the invoice to get the total paid amount for',
+	},
+	// ── createForInvoice ──
+	{
+		displayName: 'Invoice ID',
+		name: 'invoiceId',
+		type: 'number',
+		required: true,
+		default: 0,
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['createForInvoice'] },
+		},
+		description: 'The ID of the invoice to create the payment for',
+	},
+	{
+		displayName: 'Amount',
+		name: 'amount',
+		type: 'number',
+		required: true,
+		default: 0,
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['createForInvoice'] },
+		},
+		description: 'Payment amount',
+	},
+	{
+		displayName: 'Payment Date',
+		name: 'paymentDate',
+		type: 'dateTime',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['createForInvoice'] },
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['createForInvoice'] },
+		},
+		options: [
+			{
+				displayName: 'Bank Reference',
+				name: 'bankReference',
+				type: 'string',
+				default: '',
+				description: 'Bank reference number',
+			},
+			{
+				displayName: 'Currency Code',
+				name: 'currencyCode',
+				type: 'string',
+				default: 'EUR',
+				description: 'Currency code (default: EUR)',
+			},
+			{
+				displayName: 'Notes',
+				name: 'notes',
+				type: 'string',
+				default: '',
+				description: 'Additional notes',
+			},
+			{
+				displayName: 'Payment Method',
+				name: 'paymentMethod',
+				type: 'options',
+				default: 'BANK_TRANSFER',
+				description: 'Method of payment',
+				options: [
+					{ name: 'Bank Transfer', value: 'BANK_TRANSFER' },
+					{ name: 'Cash', value: 'CASH' },
+					{ name: 'Cash With Order', value: 'CASH_WITH_ORDER' },
+					{ name: 'Check', value: 'CHECK' },
+					{ name: 'Credit Card', value: 'CREDIT_CARD' },
+					{ name: 'Credit Purchase', value: 'CREDIT_PURCHASE' },
+					{ name: 'Direct Debit', value: 'DIRECT_DEBIT' },
+					{ name: 'Other', value: 'OTHER' },
+				],
+			},
+			{
+				displayName: 'Payment Reference',
+				name: 'paymentReference',
+				type: 'string',
+				default: '',
+				description: 'Reference number for the payment',
+			},
+			{
+				displayName: 'Received At',
+				name: 'receivedAt',
+				type: 'dateTime',
+				default: '',
+				description: 'Date the payment was received',
+			},
+			{
+				displayName: 'Status',
+				name: 'status',
+				type: 'options',
+				default: 'RECEIVED',
+				description: 'Payment status',
+				options: [
+					{ name: 'Cancelled', value: 'CANCELLED' },
+					{ name: 'Failed', value: 'FAILED' },
+					{ name: 'Pending', value: 'PENDING' },
+					{ name: 'Received', value: 'RECEIVED' },
+				],
+			},
+			{
+				displayName: 'Transaction ID',
+				name: 'transactionId',
+				type: 'string',
+				default: '',
+				description: 'External transaction ID',
+			},
+		],
+	},
+	// ── delete ──
+	{
+		displayName: 'Payment ID',
+		name: 'paymentId',
+		type: 'number',
+		required: true,
+		default: 0,
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['delete'] },
+		},
+		description: 'The ID of the incoming payment to delete',
+	},
+	// ── get ──
+	{
+		displayName: 'ID',
+		name: 'id',
+		type: 'number',
+		required: true,
+		default: 0,
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['get'] },
+		},
+		description: 'ID value',
+	},
+	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Filter',
+		default: {},
+		displayOptions: {
+			show: { resource: ['incomingPayment'], operation: ['get'] },
+		},
+		options: [
+			{
+				displayName: 'DateFrom',
+				name: 'dateFrom',
+				type: 'string',
+				default: '',
+				description: 'DateFrom filter',
+			},
+			{
+				displayName: 'DateTo',
+				name: 'dateTo',
+				type: 'string',
+				default: '',
+				description: 'DateTo filter',
+			},
+			{
+				displayName: 'IncludeArchived',
+				name: 'includeArchived',
+				type: 'boolean',
+				default: false,
+				description: 'Whether includeArchived filter',
+			},
+			{
+				displayName: 'OrganizationId',
+				name: 'organizationId',
+				type: 'number',
+				default: 0,
+				description: 'OrganizationId filter',
+			},
+			{
+				displayName: 'ProjectIds',
+				name: 'projectIds',
+				type: 'json',
+				default: '',
+				description: 'ProjectIds filter',
+			},
+			{
+				displayName: 'ProviderFilter',
+				name: 'providerFilter',
+				type: 'string',
+				default: '',
+				description: 'ProviderFilter filter',
+			},
+			{
+				displayName: 'RecipientFilter',
+				name: 'recipientFilter',
+				type: 'string',
+				default: '',
+				description: 'RecipientFilter filter',
+			},
+			{
+				displayName: 'SearchQuery',
+				name: 'searchQuery',
+				type: 'string',
+				default: '',
+				description: 'SearchQuery filter',
+			},
+			{
+				displayName: 'Skip',
+				name: 'skip',
+				type: 'number',
+				default: 0,
+				description: 'Skip filter',
+			},
+			{
+				displayName: 'SortBy',
+				name: 'sortBy',
+				type: 'string',
+				default: '',
+				description: 'SortBy filter',
+			},
+			{
+				displayName: 'SortType',
+				name: 'sortType',
+				type: 'options',
+				default: 'ASC',
+				description: 'SortType filter',
+				options: [
+					{ name: 'Asc', value: 'ASC' },
+					{ name: 'Desc', value: 'DESC' },
+				],
+			},
+			{
+				displayName: 'StatusFilter',
+				name: 'statusFilter',
+				type: 'string',
+				default: '',
+				description: 'StatusFilter filter',
+			},
+			{
+				displayName: 'SubjectFilter',
+				name: 'subjectFilter',
+				type: 'string',
+				default: '',
+				description: 'SubjectFilter filter',
+			},
+			{
+				displayName: 'Take',
+				name: 'take',
+				type: 'number',
+				default: 0,
+				description: 'Take filter',
+			},
+			{
+				displayName: 'UserIds',
+				name: 'userIds',
+				type: 'json',
+				default: '',
+				description: 'UserIds filter',
+			},
+		],
+	},
+];

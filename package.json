@@ -1,0 +1,75 @@
+{
+  "name": "n8n-nodes-openhandwerk",
+  "version": "1.0.0",
+  "description": "n8n community node for the openHandwerk NEXT API: CRM, Invoicing, Projects, Time Tracking and more",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "openhandwerk",
+    "crm",
+    "invoicing",
+    "time-tracking",
+    "project-management",
+    "automation"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "openHandwerk GmbH",
+    "email": "support@openhandwerk.de",
+    "url": "https://openhandwerk.io"
+  },
+  "homepage": "https://docs.openhandwerk.io/",
+  "bugs": {
+    "url": "https://github.com/openHandwerk-NEXT/n8n-nodes-openhandwerk/issues"
+  },
+  "main": "dist/nodes/OpenHandwerkNext/OpenHandwerkNext.node.js",
+  "types": "dist/nodes/OpenHandwerkNext/OpenHandwerkNext.node.d.ts",
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "typecheck": "tsc --noEmit",
+    "test": "n8n-node build && node --test test/*.test.mjs",
+    "prepublishOnly": "n8n-node prerelease",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "build:watch": "tsc --watch",
+    "release": "n8n-node release"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/OpenHandwerkNextApi.credentials.js",
+      "dist/credentials/OpenHandwerkNextOAuth2Api.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/OpenHandwerkNext/OpenHandwerkNext.node.js",
+      "dist/nodes/OpenHandwerkNext/OpenHandwerkNextTrigger.node.js"
+    ]
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openHandwerk-NEXT/n8n-nodes-openhandwerk.git"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.1.0",
+    "eslint": "^10.14.0",
+    "n8n-core": "^2.7.2",
+    "n8n-workflow": "^2.8.0",
+    "prettier": "^3.9.6",
+    "release-it": "^21.1.2",
+    "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "engines": {
+    "node": ">=20.15"
+  }
+}

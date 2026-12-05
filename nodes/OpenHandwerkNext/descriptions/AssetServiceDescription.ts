@@ -1,0 +1,498 @@
+import { INodeProperties } from 'n8n-workflow';
+
+export const assetServiceOperations: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['assetService'] } },
+		options: [
+			{
+				name: 'Create',
+				value: 'create',
+				action: 'Create an asset service',
+				description: 'Create a new service',
+			},
+			{
+				name: 'Delete',
+				value: 'delete',
+				action: 'Delete an asset service',
+				description: 'Delete a service',
+			},
+			{
+				name: 'Delete Many',
+				value: 'deleteMany',
+				action: 'Delete many asset services',
+				description: 'Delete multiple services',
+			},
+			{
+				name: 'Get',
+				value: 'get',
+				action: 'Get an asset service',
+				description: 'Get a service by ID',
+			},
+			{
+				name: 'Get Many',
+				value: 'getAll',
+				action: 'Get many asset services',
+				description: 'Get many services for an organization',
+			},
+			{
+				name: 'Query',
+				value: 'query',
+				action: 'Query asset services',
+				description: 'Query services with filters and pagination',
+			},
+			{
+				name: 'Update',
+				value: 'update',
+				action: 'Update an asset service',
+				description: 'Update an existing service',
+			},
+			{
+				name: 'Upload Image',
+				value: 'uploadImage',
+				action: 'Upload asset service image',
+				description: 'Upload or update service image',
+			},
+		],
+		default: 'getAll',
+	},
+];
+
+export const assetServiceFields: INodeProperties[] = [
+	// ── get (by ID) ──
+	{
+		displayName: 'Asset Service ID',
+		name: 'assetServiceId',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['get'] },
+		},
+		description: 'The ID of the service to retrieve',
+	},
+	// ── getAll ── (no fields, returns all for organization)
+	// ── create ──
+	{
+		displayName: 'Name',
+		name: 'name',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['create'] },
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['create'] },
+		},
+		options: [
+			{
+				displayName: 'BuyingPrice',
+				name: 'buyingPrice',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'CompanyId',
+				name: 'companyId',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'CustomServiceNumber',
+				name: 'customServiceNumber',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Description',
+				name: 'description',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'EanCode',
+				name: 'eanCode',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Group',
+				name: 'group',
+				type: 'json',
+				default: '{}',
+			},
+			{
+				displayName: 'GroupId',
+				name: 'groupId',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'SellingPrice',
+				name: 'sellingPrice',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'ServiceNumber',
+				name: 'serviceNumber',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'TaxRateId',
+				name: 'taxRateId',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'UnitId',
+				name: 'unitId',
+				type: 'number',
+				default: 0,
+			},
+		],
+	},
+	// ── update ──
+	{
+		displayName: 'Asset Service ID',
+		name: 'assetServiceId',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['update'] },
+		},
+		description: 'The ID of the asset service',
+	},
+	{
+		displayName: 'Update Fields',
+		name: 'updateFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['update'] },
+		},
+		options: [
+			{
+				displayName: 'BuyingPrice',
+				name: 'buyingPrice',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'CompanyId',
+				name: 'companyId',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'CustomServiceNumber',
+				name: 'customServiceNumber',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Description',
+				name: 'description',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Group',
+				name: 'group',
+				type: 'json',
+				default: '{}',
+			},
+			{
+				displayName: 'GroupId',
+				name: 'groupId',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'Name',
+				name: 'name',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'ProductImage',
+				name: 'productImage',
+				type: 'json',
+				default: '{}',
+			},
+			{
+				displayName: 'SellingPrice',
+				name: 'sellingPrice',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'ServiceNumber',
+				name: 'serviceNumber',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'TaxRateId',
+				name: 'taxRateId',
+				type: 'number',
+				default: 0,
+			},
+			{
+				displayName: 'UnitId',
+				name: 'unitId',
+				type: 'number',
+				default: 0,
+			},
+		],
+	},
+	// ── delete ──
+	{
+		displayName: 'Asset Service ID',
+		name: 'assetServiceId',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['delete'] },
+		},
+		description: 'The ID of the asset service',
+	},
+	// ── deleteMany ──
+	{
+		displayName: 'ServiceIds',
+		name: 'serviceIds',
+		type: 'json',
+		default: '{}',
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['deleteMany'] },
+		},
+	},
+	// ── query ──
+	{
+		displayName: 'Search Query',
+		name: 'searchQuery',
+		type: 'string',
+		default: '',
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['query'] },
+		},
+		description: 'Search term to filter results by name, number, or related fields',
+	},
+	{
+		displayName: 'Skip',
+		name: 'skip',
+		type: 'number',
+		default: 0,
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['query'] },
+		},
+		description: 'Number of records to skip (pagination offset)',
+	},
+	{
+		displayName: 'Take',
+		name: 'take',
+		type: 'number',
+		default: 10,
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['query'] },
+		},
+		description: 'Number of records to return (pagination limit)',
+	},
+	{
+		displayName: 'Additional Filters',
+		name: 'queryFilters',
+		type: 'collection',
+		placeholder: 'Add Filter',
+		default: {},
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['query'] },
+		},
+		options: [
+			{
+				displayName: 'Article Number',
+				name: 'articleNumber',
+				type: 'string',
+				default: '',
+				description: 'Filter by article number',
+			},
+			{
+				displayName: 'Date From',
+				name: 'dateFrom',
+				type: 'dateTime',
+				default: '',
+				description: 'Start date filter (ISO format)',
+			},
+			{
+				displayName: 'Date To',
+				name: 'dateTo',
+				type: 'dateTime',
+				default: '',
+				description: 'End date filter (ISO format)',
+			},
+			{
+				displayName: 'EAN Code',
+				name: 'eanCode',
+				type: 'string',
+				default: '',
+				description: 'Filter by EAN code',
+			},
+			{
+				displayName: 'Group IDs',
+				name: 'groupIds',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated group IDs to filter by',
+			},
+			{
+				displayName: 'Has Description',
+				name: 'hasDescription',
+				type: 'boolean',
+				default: false,
+				description: 'Whether filter to records that have a description',
+			},
+			{
+				displayName: 'Has Image',
+				name: 'hasImage',
+				type: 'boolean',
+				default: false,
+				description: 'Whether filter to records that have an image',
+			},
+			{
+				displayName: 'In Stock',
+				name: 'inStock',
+				type: 'boolean',
+				default: false,
+				description: 'Whether filter to records that are in stock',
+			},
+			{
+				displayName: 'Include Archived',
+				name: 'includeArchived',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to include archived records',
+			},
+			{
+				displayName: 'Manufacturer IDs',
+				name: 'manufacturerIds',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated manufacturer IDs to filter by',
+			},
+			{
+				displayName: 'Max Price',
+				name: 'maxPrice',
+				type: 'number',
+				default: 0,
+				description: 'Maximum price filter',
+			},
+			{
+				displayName: 'Min Price',
+				name: 'minPrice',
+				type: 'number',
+				default: 0,
+				description: 'Minimum price filter',
+			},
+			{
+				displayName: 'Price Type',
+				name: 'priceType',
+				type: 'string',
+				default: '',
+				description: 'Price type filter (e.g. selling, buying)',
+			},
+			{
+				displayName: 'Project IDs',
+				name: 'projectIds',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated project IDs to filter by',
+			},
+			{
+				displayName: 'Provider Filter',
+				name: 'providerFilter',
+				type: 'string',
+				default: '',
+				description: 'Filter by provider',
+			},
+			{
+				displayName: 'Sort By',
+				name: 'sortBy',
+				type: 'string',
+				default: '',
+				description: 'Field name to sort by',
+			},
+			{
+				displayName: 'Sort Type',
+				name: 'sortType',
+				type: 'string',
+				default: '',
+				description: 'Sort direction (ASC or DESC)',
+			},
+			{
+				displayName: 'Status Filter',
+				name: 'statusFilter',
+				type: 'string',
+				default: '',
+				description: 'Filter by status',
+			},
+			{
+				displayName: 'Supplier IDs',
+				name: 'supplierIds',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated supplier IDs to filter by',
+			},
+			{
+				displayName: 'Unit IDs',
+				name: 'unitIds',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated unit IDs to filter by',
+			},
+			{
+				displayName: 'User IDs',
+				name: 'userIds',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated user IDs to filter by',
+			},
+		],
+	},
+	// ── uploadImage ──
+	{
+		displayName: 'Service ID',
+		name: 'assetServiceId',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['uploadImage'] },
+		},
+		description: 'The ID of the service to upload an image for',
+	},
+	{
+		displayName: 'Binary Property',
+		name: 'binaryPropertyName',
+		type: 'string',
+		default: 'data',
+		required: true,
+		displayOptions: {
+			show: { resource: ['assetService'], operation: ['uploadImage'] },
+		},
+		description: 'Name of the binary property containing the image file to upload',
+	},
+];
