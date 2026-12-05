@@ -60,7 +60,7 @@
   "devDependencies": {
     "@n8n/node-cli": "^1.1.0",
     "eslint": "^10.14.0",
-    "n8n-core": "^2.7.2",
+    "n8n-core": "^3.5.1",
     "n8n-workflow": "^2.8.0",
     "prettier": "^3.9.6",
     "release-it": "^21.1.2",
